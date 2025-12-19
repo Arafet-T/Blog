@@ -1,0 +1,29 @@
+<br><br><div class="container mt-4">
+
+
+  <h2 class="text-center">Login to your account</h2>
+
+
+
+
+  <form [formGroup]="loginForm" class="col-6 mx-auto">
+
+    <input type="email" formControlName="email" class="form-control m-1" placeholder="Email" />
+    <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" class="text-danger">
+      Email invalide.
+    </div>
+
+    <input type="password" formControlName="password" class="form-control m-1" placeholder="Mot de passe" />
+    <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="text-danger">
+      Mot de passe requis.
+    </div>
+
+    <button type="submit" (click)="login()" class="btn btn-dark form-control m-1" [disabled]="loginForm.invalid">Login</button>
+  <div class="text-center mt-2">
+    <a routerLink="/forgot-password">Forget Password ?</a>
+  </div>
+</form>
+
+
+
+</div>

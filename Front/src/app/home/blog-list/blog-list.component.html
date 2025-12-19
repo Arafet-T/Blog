@@ -1,0 +1,65 @@
+<section>
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center">
+        <h2 class="section-title">
+          <span>Recent posts</span>
+        </h2>
+      </div>
+    </div>
+    <div class="row gy-5 gx-4 g-xl-5">
+      @for (article of articles; track article) {
+      <div class="col-lg-6">
+        <article class="card post-card h-100 border-0 bg-transparent">
+          <div class="card-body">
+            <a class="d-block" [routerLink]="['/article', article._id]" [title]="article.title">
+              <div class="post-image position-relative">
+                <img class="w-100 h-auto rounded" [src]="'http://127.0.0.1:3000/getimage/' + article.image" [alt]="article.title" width="970" height="500">
+              </div>
+            </a>
+            <ul class="card-meta list-inline mb-3">
+              <li class="list-inline-item mt-2">
+                <i class="ti ti-calendar-event"></i>
+                <span> {{ article.date | date }}</span>
+              </li>
+
+              <li class="list-inline-item mt-2">—</li>
+              <li class="list-inline-item mt-2">
+                <i class="ti ti-clock"></i>
+                <span> 02 min read</span>
+              </li>
+            </ul>
+            <a class="d-block" [routerLink]="['/article', article._id]" [title]="article.title">
+              <h3 class="mb-3 post-title">
+                {{ article.title }}
+              </h3>
+            </a>
+            <p>{{ article.description }}</p>
+          </div>
+
+          <div class="card-footer border-top-0 bg-transparent p-0">
+            <ul class="card-meta list-inline">
+              <li class="list-inline-item mt-2">
+                <a [routerLink]="['/author', article._id]" class="card-meta-author" [title]="'Read all posts by - ' ">
+                  <img class="w-auto" src="assets/assets/images/author/thomas-macaulay.jpg" alt="Thomas Macaulay" width="26" height="26"> by <span>Arafet</span>
+                </a>
+              </li>
+
+              <li class="list-inline-item mt-2">•</li>
+
+              <li class="list-inline-item mt-2">
+                <ul class="card-meta-tag list-inline">
+                  @for (tag of article.tags; track tag) {
+                  <li class="list-inline-item small"><a href="#">{{ tag }}</a></li>
+                  }
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      }
+      
+    </div>
+  </div>
+</section>

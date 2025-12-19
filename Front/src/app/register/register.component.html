@@ -1,0 +1,36 @@
+<br><br><div class="container mt-4">
+  <h2 class="text-center">Create account</h2>
+
+  <form [formGroup]="registerForm" class="col-6 mx-auto">
+
+    <input formControlName="name" type="text" class="form-control m-1" placeholder="Name">
+    <div *ngIf="registerForm.get('name')?.invalid && registerForm.get('name')?.touched" class="text-danger">
+      Name is required
+    </div>
+
+    <input formControlName="lastname" type="text" class="form-control m-1" placeholder="Lastname">
+    <div *ngIf="registerForm.get('lastname')?.invalid && registerForm.get('lastname')?.touched" class="text-danger">
+      Lastname is required
+    </div>
+
+    <input formControlName="email" type="email" class="form-control m-1" placeholder="Email">
+    <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched" class="text-danger">
+      Valid email is required
+    </div>
+
+    <input formControlName="password" type="password" class="form-control m-1" placeholder="Password">
+    <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched" class="text-danger">
+      Password is required (min 4 characters)
+    </div>
+
+    <input type="file" (change)="select($event)" class="form-control m-1" required>
+
+    <textarea formControlName="about" cols="30" rows="4" placeholder="About" class="form-control m-1"></textarea>
+    <div *ngIf="registerForm.get('about')?.invalid && registerForm.get('about')?.touched" class="text-danger">
+      About is required
+    </div>
+
+    <button type="submit" (click)="register()" class="btn btn-dark form-control m-1" [disabled]="registerForm.invalid">Register</button>
+
+  </form>
+</div>

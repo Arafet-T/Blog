@@ -1,0 +1,8 @@
+<div *ngFor="let comment of comments">
+  <p><strong>{{ comment.userId.name }}</strong> : {{ comment.content }}</p>
+</div>
+
+<form (ngSubmit)="submitComment()">
+  <textarea [(ngModel)]="newComment" name="comment" required></textarea>
+  <button type="submit">Comment</button>
+</form>

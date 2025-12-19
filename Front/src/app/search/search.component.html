@@ -1,0 +1,15 @@
+<div class="container mt-4">
+  <input [(ngModel)]="searchTerm" type="text" class="form-control" placeholder="Rechercher un article...">
+  <button class="btn btn-dark mt-2" (click)="search()">Search</button>
+
+  <div *ngIf="results.length > 0" class="mt-4">
+    <h5>Résultats :</h5>
+    <ul>
+      <li *ngFor="let article of results">
+        {{ article.title }}
+      </li>
+    </ul>
+  </div>
+
+  <p *ngIf="results.length === 0 && searchTerm">Aucun résultat trouvé.</p>
+</div>

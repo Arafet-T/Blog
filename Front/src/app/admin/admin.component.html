@@ -1,0 +1,23 @@
+<h3>Liste des utilisateurs</h3>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Email</th>
+      <th>Rôle</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of users">
+      <td>{{ user.name }} {{ user.lastname }}</td>
+      <td>{{ user.email }}</td>
+      <td>{{ user.role }}</td>
+      <td>
+        <button *ngIf="user.role === 'user'" class="btn btn-success btn-sm" (click)="promote(user._id)">Promouvoir en Auteur</button>
+        <span *ngIf="user.role !== 'user'" class="text-muted">Aucun</span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
